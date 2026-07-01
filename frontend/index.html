@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>RR Nagar — Full Map</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Routing -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sidebar">
+    <div id="top-controls">
+      <input id="search" placeholder="Search places or categories..." />
+      <div id="mode-row">
+        <label>Mode:</label>
+        <select id="travelMode">
+          <option value="car">Car</option>
+        </select>
+        <button id="darkToggle">Dark</button>
+        <button id="recenterBtn">Recenter</button>
+      </div>
+    </div>
+
+    <div id="place-details" class="card" hidden>
+      <h2 id="place-name"></h2>
+      <div id="meta-row">
+        <span id="place-category" class="chip"></span>
+        <span id="place-hours"></span>
+      </div>
+      <div id="navigation-box"></div>
+      <div id="stop-nav-box"></div>
+
+
+      <div id="rating-ui">
+        <div id="stars"></div>
+        <div id="rating-stars" class="rating-stars">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+</div>
+
+        <button id="submitRatingBtn">Submit Rating</button>
+      </div>
+
+      <div id="direction-info" hidden>
+        <p id="distanceETA"></p>
+        <ol id="turns"></ol>
+      </div>
+
+      <h3>Reviews</h3>
+      <div id="reviews"></div>
+      <textarea id="reviewText" placeholder="Write review..."></textarea>
+      <input id="reviewName" placeholder="Your name" />
+      <button id="submitReview">Post Review</button>
+    </div>
+
+    <h3>Places</h3>
+    <div id="places-list"></div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- libs -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+  <script src="app.js"></script>
+  <div id="crowd-ui">
+    <h3>Crowd Level</h3>
+    <div id="crowd-status"></div>
+
+    <button onclick="submitCrowd('low')" class="crowd-btn low">Low</button>
+    <button onclick="submitCrowd('medium')" class="crowd-btn medium">Medium</button>
+    <button onclick="submitCrowd('high')" class="crowd-btn high">High</button>
+
+    <div id="crowd-prediction"></div>
+    <div id="place-details">
+    <!-- existing name, category, reviews -->
+    
+
+    <!-- ADD THIS HERE -->
+    <div id="crowd-ui">
+    
+    </div>
+</div>
+
+</div>
+<div id="place-details" class="info-panel" hidden>
+    <h2 id="place-name"></h2>
+
+    <div class="subinfo">
+        <span id="place-category"></span>
+        <span>•</span>
+        <span id="place-hours"></span>
+    </div>
+
+    <div id="place-address" class="address"></div>
+
+    <div id="place-rating" class="rating-box">
+        <span id="place-rating-stars"></span>
+        <span id="place-rating-value"></span>
+    </div>
+
+    <div id="place-crowd" class="crowd-box"></div>
+
+    <button class="big-btn" onclick="startNavigation()">Directions</button>
+
+    <h3>Ratings & Reviews</h3>
+    <div id="reviews"></div>
+</div>
+
+
+</body>
+</html>
